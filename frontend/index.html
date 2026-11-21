@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -29,11 +30,16 @@
                 <li><a href="#how-it-works">How It Works</a></li>
                 <li><a href="#explore">Explore</a></li>
                 <li><a href="#about">About</a></li>
+                <li>
+    <a href="#" id="my-activity-link" style="display: none;">
+        My Activity
+    </a>
+</li>
             </ul>
         </nav>
 
         <div class="nav-actions">
-            <a href="#" class="login-btn">Login</a>
+            <a href="#" class="login-btn" id="login-btn">Login</a>
             <a href="#" class="primary-btn get-started-btn">Get Started</a>
         </div>
 
@@ -126,8 +132,9 @@
         ========================== -->
 
         <section class="relive-flow" id="relive-flow">
+
             <button class="flow-back-btn" id="flow-back-btn" type="button">
-                    ← Back to Home
+                ← Back to Home
             </button>
 
             <div class="section-heading">
@@ -143,7 +150,7 @@
                 </p>
 
             </div>
-           
+
             <div class="process-grid">
 
                 <!-- REUSE -->
@@ -154,9 +161,7 @@
                         🔄
                     </div>
 
-                    <h3>
-                        Reuse / Sell
-                    </h3>
+                    <h3>Reuse / Sell</h3>
 
                     <p>
                         Sell your usable item to someone who can
@@ -180,9 +185,7 @@
                         🛠️
                     </div>
 
-                    <h3>
-                        Repair & Sell
-                    </h3>
+                    <h3>Repair & Sell</h3>
 
                     <p>
                         Repair a damaged item and sell it after
@@ -206,9 +209,7 @@
                         ♻️
                     </div>
 
-                    <h3>
-                        Sell as Scrap
-                    </h3>
+                    <h3>Sell as Scrap</h3>
 
                     <p>
                         Sell items that no longer have a practical
@@ -233,17 +234,16 @@
         ========================== -->
 
         <section class="path-section" id="reuse-section">
+
             <button class="path-back-btn" type="button">
-                 ← Back
+                ← Back
             </button>
 
             <div class="section-heading">
 
                 <span>REUSE / SELL</span>
 
-                <h2>
-                    List your reusable item
-                </h2>
+                <h2>List your reusable item</h2>
 
                 <p>
                     Give someone else a chance to use something
@@ -277,29 +277,12 @@
 
                     <select id="reuse-category">
 
-                        <option value="">
-                            Select category
-                        </option>
-
-                        <option value="books">
-                            Books
-                        </option>
-
-                        <option value="furniture">
-                            Furniture
-                        </option>
-
-                        <option value="electronics">
-                            Electronics
-                        </option>
-
-                        <option value="bicycles">
-                            Bicycles
-                        </option>
-
-                        <option value="other">
-                            Other
-                        </option>
+                        <option value="">Select category</option>
+                        <option value="books">Books</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="bicycles">Bicycles</option>
+                        <option value="other">Other</option>
 
                     </select>
 
@@ -368,17 +351,16 @@
         ========================== -->
 
         <section class="path-section" id="repair-section">
+
             <button class="path-back-btn" type="button">
-                 ← Back
+                ← Back
             </button>
 
             <div class="section-heading">
 
                 <span>REPAIR & SELL</span>
 
-                <h2>
-                    Restore your item
-                </h2>
+                <h2>Restore your item</h2>
 
                 <p>
                     Find a repair provider and bring your item
@@ -412,29 +394,12 @@
 
                     <select id="repair-category">
 
-                        <option value="">
-                            Select category
-                        </option>
-
-                        <option value="furniture">
-                            Furniture
-                        </option>
-
-                        <option value="electronics">
-                            Electronics
-                        </option>
-
-                        <option value="bicycle">
-                            Bicycle
-                        </option>
-
-                        <option value="appliance">
-                            Appliance
-                        </option>
-
-                        <option value="other">
-                            Other
-                        </option>
+                        <option value="">Select category</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="bicycle">Bicycle</option>
+                        <option value="appliance">Appliance</option>
+                        <option value="other">Other</option>
 
                     </select>
 
@@ -485,17 +450,16 @@
         ========================== -->
 
         <section class="path-section" id="scrap-section">
+
             <button class="path-back-btn" type="button">
-            ← Back
+                ← Back
             </button>
 
             <div class="section-heading">
 
                 <span>SCRAP</span>
 
-                <h2>
-                    Sell your scrap
-                </h2>
+                <h2>Sell your scrap</h2>
 
                 <p>
                     Choose your scrap category and connect with
@@ -515,29 +479,12 @@
 
                     <select id="scrap-category">
 
-                        <option value="">
-                            Select category
-                        </option>
-
-                        <option value="paper">
-                            Paper
-                        </option>
-
-                        <option value="plastic">
-                            Plastic
-                        </option>
-
-                        <option value="metal">
-                            Metal
-                        </option>
-
-                        <option value="electronics">
-                            Electronic Scrap
-                        </option>
-
-                        <option value="other">
-                            Other
-                        </option>
+                        <option value="">Select category</option>
+                        <option value="paper">Paper</option>
+                        <option value="plastic">Plastic</option>
+                        <option value="metal">Metal</option>
+                        <option value="electronics">Electronic Scrap</option>
+                        <option value="other">Other</option>
 
                     </select>
 
@@ -566,13 +513,8 @@
 
                     <select id="scrap-unit">
 
-                        <option value="kg">
-                            Kilograms
-                        </option>
-
-                        <option value="pieces">
-                            Pieces
-                        </option>
+                        <option value="kg">Kilograms</option>
+                        <option value="pieces">Pieces</option>
 
                     </select>
 
@@ -613,13 +555,9 @@
 
             <div class="section-heading">
 
-                <span>
-                    HOW RELIVE WORKS
-                </span>
+                <span>HOW RELIVE WORKS</span>
 
-                <h2>
-                    One item. Three possibilities.
-                </h2>
+                <h2>One item. Three possibilities.</h2>
 
                 <p>
                     You decide what you want to do with your item.
@@ -637,13 +575,9 @@
                         🔄
                     </div>
 
-                    <span class="step-number">
-                        01
-                    </span>
+                    <span class="step-number">01</span>
 
-                    <h3>
-                        Reuse / Sell
-                    </h3>
+                    <h3>Reuse / Sell</h3>
 
                     <p>
                         If your item is still useful, list it and
@@ -663,13 +597,9 @@
                         🛠️
                     </div>
 
-                    <span class="step-number">
-                        02
-                    </span>
+                    <span class="step-number">02</span>
 
-                    <h3>
-                        Repair & Sell
-                    </h3>
+                    <h3>Repair & Sell</h3>
 
                     <p>
                         If something is damaged, find a repair
@@ -689,13 +619,9 @@
                         ♻️
                     </div>
 
-                    <span class="step-number">
-                        03
-                    </span>
+                    <span class="step-number">03</span>
 
-                    <h3>
-                        Sell as Scrap
-                    </h3>
+                    <h3>Sell as Scrap</h3>
 
                     <p>
                         When an item has no practical second life,
@@ -745,9 +671,7 @@
 
                         <div>
 
-                            <h3>
-                                Make Better Decisions
-                            </h3>
+                            <h3>Make Better Decisions</h3>
 
                             <p>
                                 Choose the option that makes the
@@ -765,9 +689,7 @@
 
                         <div>
 
-                            <h3>
-                                Get Real Value
-                            </h3>
+                            <h3>Get Real Value</h3>
 
                             <p>
                                 Sell reusable items or scrap instead
@@ -785,9 +707,7 @@
 
                         <div>
 
-                            <h3>
-                                Give Things Another Life
-                            </h3>
+                            <h3>Give Things Another Life</h3>
 
                             <p>
                                 Keep useful products and materials
@@ -869,134 +789,390 @@
 
 
         <!-- =========================
-             EXPLORE
+             EXPLORE PAGE
         ========================== -->
 
-<!-- =========================
-     EXPLORE
-========================== -->
+        <section class="explore" id="explore">
 
-<section class="explore" id="explore">
+            <div class="section-heading">
 
-    <div class="section-heading">
+                <span>EXPLORE</span>
 
-        <span>EXPLORE</span>
+                <h2>Find something worth giving a new life.</h2>
 
-        <h2>
-            Find something worth giving a new life.
-        </h2>
-
-        <p>
-            Discover reusable items listed by people around you.
-        </p>
-
-    </div>
-
-
-    <!-- CATEGORY CARDS -->
-
-    <div class="category-grid">
-
-        <a href="#" class="category-card">
-            <span>📚</span>
-            <h3>Books</h3>
-            <p>Give books another reader.</p>
-        </a>
-
-        <a href="#" class="category-card">
-            <span>🪑</span>
-            <h3>Furniture</h3>
-            <p>Find useful furniture at a better price.</p>
-        </a>
-
-        <a href="#" class="category-card">
-            <span>📱</span>
-            <h3>Electronics</h3>
-            <p>Reuse electronics instead of discarding them.</p>
-        </a>
-
-        <a href="#" class="category-card">
-            <span>🚲</span>
-            <h3>Bicycles</h3>
-            <p>Find a new rider for an old bicycle.</p>
-        </a>
-
-    </div>
-
-
-    <!-- MARKETPLACE -->
-
-    <div class="marketplace">
-
-        <div class="marketplace-heading">
-            <h2>Recently Listed Items</h2>
-            <p>Discover items available for a new life.</p>
-        </div>
-
-
-        <!-- SEARCH AND FILTERS -->
-
-        <div class="marketplace-controls">
-
-            <input
-                type="search"
-                id="search-input"
-                placeholder="Search items by name..."
-                aria-label="Search marketplace items">
-
-            <select id="category-filter">
-                <option value="all">All Categories</option>
-                <option value="books">Books</option>
-                <option value="furniture">Furniture</option>
-                <option value="electronics">Electronics</option>
-                <option value="bicycles">Bicycles</option>
-                <option value="other">Other</option>
-            </select>
-
-            <select id="sort-filter">
-                <option value="newest">Newest First</option>
-                <option value="low-high">Price: Low to High</option>
-                <option value="high-low">Price: High to Low</option>
-            </select>
-
-        </div>
-
-
-        <!-- DYNAMIC ITEM LISTINGS -->
-
-        <div id="items-container" class="items-grid">
-            <p>Loading items...</p>
-        </div>
-
-
-        <!-- ITEM DETAILS POPUP -->
-
-        <div id="item-modal" class="item-modal" aria-hidden="true">
-
-            <div
-                class="item-modal-content"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="modal-item-title">
-
-                <button
-                    id="close-modal"
-                    class="close-modal"
-                    type="button"
-                    aria-label="Close item details">
-                    &times;
-                </button>
-
-                <div id="modal-item-details"></div>
+                <p>
+                    Discover reusable items listed by people around you.
+                </p>
 
             </div>
 
+
+            <!-- CATEGORY CARDS -->
+
+            <div class="category-grid">
+
+                <a href="#" class="category-card">
+                    <span>📚</span>
+                    <h3>Books</h3>
+                    <p>Give books another reader.</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <span>🪑</span>
+                    <h3>Furniture</h3>
+                    <p>Find useful furniture at a better price.</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <span>📱</span>
+                    <h3>Electronics</h3>
+                    <p>Reuse electronics instead of discarding them.</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <span>🚲</span>
+                    <h3>Bicycles</h3>
+                    <p>Find a new rider for an old bicycle.</p>
+                </a>
+
+            </div>
+
+
+            <div class="explore-browse-btn">
+
+                <button
+                    type="button"
+                    id="browse-all-items-btn"
+                    class="primary-btn">
+                    Browse All Items →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SEPARATE MARKETPLACE PAGE
+        ========================== -->
+
+        <section class="marketplace-page" id="marketplace-page">
+
+            <button
+                type="button"
+                id="back-to-explore-btn"
+                class="path-back-btn">
+                ← Back to Explore
+            </button>
+
+            <div class="marketplace">
+
+                <div class="marketplace-heading">
+
+                    <h2>Recently Listed Items</h2>
+
+                    <p>
+                        Discover items available for a new life.
+                    </p>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+
+                <div class="marketplace-controls">
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search items by name..."
+                        aria-label="Search marketplace items">
+
+                    <select id="category-filter">
+
+                        <option value="all">All Categories</option>
+                        <option value="books">Books</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="bicycles">Bicycles</option>
+                        <option value="other">Other</option>
+
+                    </select>
+
+                    <select id="sort-filter">
+
+                        <option value="newest">Newest First</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DYNAMIC ITEM LISTINGS -->
+
+                <div id="items-container" class="items-grid">
+                    <p>Loading items...</p>
+                </div>
+
+
+                <!-- ITEM DETAILS POPUP -->
+
+                <div
+                    id="item-modal"
+                    class="item-modal"
+                    aria-hidden="true">
+
+                    <div
+                        class="item-modal-content"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="modal-item-title">
+
+                        <button
+                            id="close-modal"
+                            class="close-modal"
+                            type="button"
+                            aria-label="Close item details">
+                            &times;
+                        </button>
+
+                        <div id="modal-item-details"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LOGIN / REGISTER PAGE
+        ========================== -->
+
+        <section class="auth-page" id="auth-page">
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+
+                    <span>WELCOME TO RELIVE</span>
+
+                    <h2 id="auth-title">Login</h2>
+
+                    <p id="auth-subtitle">
+                        Login to continue your journey with ReLive.
+                    </p>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <form id="login-form" class="auth-form">
+
+                    <div class="form-group">
+
+                        <label for="login-email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="login-email"
+                            placeholder="Enter your email"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="login-password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="login-password"
+                            placeholder="Enter your password"
+                            required>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn auth-submit">
+                        Login
+                    </button>
+
+
+                    <p class="auth-switch">
+
+                        Don't have an account?
+
+                        <button
+                            type="button"
+                            id="show-register-btn">
+                            Register
+                        </button>
+
+                    </p>
+
+                </form>
+
+
+                <!-- REGISTER FORM -->
+
+                <form
+                    id="register-form"
+                    class="auth-form"
+                    hidden>
+
+                    <div class="form-group">
+
+                        <label for="register-name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="register-name"
+                            placeholder="Enter your name"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="register-email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="register-email"
+                            placeholder="Enter your email"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="register-password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="register-password"
+                            placeholder="Minimum 6 characters"
+                            minlength="6"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="register-role">
+                            Register As
+                        </label>
+
+                        <select id="register-role" required>
+
+                            <option value="user">
+                                Regular User
+                            </option>
+
+                            <option value="repair_provider">
+                                Repair Provider
+                            </option>
+
+                            <option value="scrap_collector">
+                                Scrap Collector
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn auth-submit">
+                        Create Account
+                    </button>
+
+
+                    <p class="auth-switch">
+
+                        Already have an account?
+
+                        <button
+                            type="button"
+                            id="show-login-btn">
+                            Login
+                        </button>
+
+                    </p>
+
+                </form>
+
+
+                <p id="auth-message" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+<!-- =========================
+     MY ACTIVITY PAGE
+========================== -->
+
+<section id="my-activity-page" class="my-activity-page">
+
+    <div class="activity-container">
+
+        <button type="button" id="activity-back-btn" class="path-back-btn">
+            ← Back to Home
+        </button>
+
+        <div class="activity-heading">
+            <span>YOUR ACCOUNT</span>
+            <h2>My Activity</h2>
+            <p>Keep track of your listings and requests on ReLive.</p>
+        </div>
+
+        <div class="activity-tabs">
+
+            <button class="activity-tab active" data-type="items" type="button">
+                My Listings
+            </button>
+
+            <button class="activity-tab" data-type="repairs" type="button">
+                My Repair Requests
+            </button>
+
+            <button class="activity-tab" data-type="scrap" type="button">
+                My Scrap Requests
+            </button>
+
+        </div>
+
+        <div id="activity-content" class="activity-grid">
+            <p>Loading your activity...</p>
         </div>
 
     </div>
 
 </section>
-
         <!-- =========================
              AI CTA
         ========================== -->

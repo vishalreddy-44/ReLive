@@ -1637,3 +1637,485 @@ body.flow-open {
     }
 
 }
+
+/* FIX: MARKETPLACE BACK BUTTON BELOW NAVBAR */
+
+#back-to-explore-btn {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    display: inline-flex;
+    margin: 20px 0 25px 20px;
+
+    z-index: 1001;
+    cursor: pointer;
+}
+
+.marketplace-page {
+    padding-top: 15px;
+    box-sizing: border-box;
+}
+/* =========================================
+   AUTHENTICATION PAGE
+========================================= */
+
+#auth-page {
+    display: none;
+    min-height: calc(100vh - 90px);
+    padding: 55px 20px;
+    background: #f7f8f5;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 35px 40px;
+    background: white;
+    border: 1px solid #e1e7e2;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(25, 50, 35, 0.08);
+}
+
+.auth-container h2 {
+    margin-bottom: 8px;
+    color: #17221b;
+    font-size: 30px;
+    text-align: center;
+}
+
+.auth-container > p {
+    margin-bottom: 28px;
+    color: #68736c;
+    text-align: center;
+}
+
+.auth-container .form-group {
+    margin-bottom: 18px;
+}
+
+.auth-container .primary-btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.auth-switch {
+    margin-top: 22px;
+    text-align: center;
+    color: #68736c;
+    font-size: 14px;
+}
+
+.auth-switch button {
+    border: none;
+    background: transparent;
+    color: #1f6f4a;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-switch button:hover {
+    text-decoration: underline;
+}
+
+#auth-message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-back-btn {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    border: 1px solid #cbd5ce;
+    border-radius: 8px;
+    background: white;
+    color: #1f6f4a;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-back-btn:hover {
+    background: #eaf2ec;
+}
+
+/* Authentication mobile layout */
+
+@media (max-width: 600px) {
+    #auth-page {
+        min-height: calc(100vh - 75px);
+        padding: 30px 15px;
+    }
+
+    .auth-container {
+        padding: 28px 22px;
+    }
+
+    .auth-container h2 {
+        font-size: 26px;
+    }
+}
+
+/* =========================================
+   FIX AUTHENTICATION PAGE SCROLLING
+========================================= */
+
+#auth-page {
+    display: none;
+    position: fixed;
+    top: 90px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    padding: 30px 20px 60px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #f7f8f5;
+    z-index: 4500;
+}
+
+#auth-page .auth-container {
+    width: 100%;
+    max-width: 550px;
+    margin: 20px auto 50px;
+    padding: 35px;
+    background: white;
+    border: 1px solid #e1e7e2;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(25, 50, 35, 0.08);
+}
+
+#auth-page button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    #auth-page {
+        top: 75px;
+        padding: 20px 15px 40px;
+    }
+
+    #auth-page .auth-container {
+        padding: 25px 20px;
+    }
+}
+/* =========================================
+   MY ACTIVITY PAGE
+========================================= */
+
+.my-activity-page {
+    display: none;
+    position: fixed;
+    top: 90px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4000;
+    padding: 35px 7%;
+    overflow-y: auto;
+    background: #f7f8f5;
+}
+
+.activity-container {
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+/* Back button */
+
+.my-activity-page #activity-back-btn {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-bottom: 20px;
+}
+
+/* Heading */
+
+.activity-heading {
+    margin: 20px 0 30px;
+    text-align: center;
+}
+
+.activity-heading span {
+    color: #1f6f4a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.activity-heading h2 {
+    margin: 10px 0;
+    font-size: 42px;
+}
+
+.activity-heading p {
+    color: #68736c;
+}
+
+/* Tabs */
+
+.activity-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.activity-tab {
+    padding: 12px 20px;
+    border: 1px solid #cbd5ce;
+    border-radius: 9px;
+    background: white;
+    color: #344139;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.activity-tab:hover,
+.activity-tab.active {
+    background: #268056;
+    border-color: #268056;
+    color: white;
+}
+
+/* Activity cards */
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.activity-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: white;
+    border: 1px solid #e1e7e2;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(25, 50, 35, 0.05);
+}
+
+.activity-card h3 {
+    color: #17221b;
+    font-size: 20px;
+}
+
+.activity-category {
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e4f0e8;
+    color: #1f6f4a;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.activity-card p {
+    color: #68736c;
+}
+
+.activity-card strong {
+    color: #1f6f4a;
+    font-size: 21px;
+}
+
+.activity-card small {
+    color: #748078;
+}
+
+.activity-empty {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+    text-align: center;
+    color: #68736c;
+    background: white;
+    border: 1px dashed #cbd5ce;
+    border-radius: 14px;
+}
+
+.activity-date {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #edf0ed;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .my-activity-page {
+        top: 75px;
+        padding: 20px 5%;
+    }
+
+    .activity-container {
+        margin: 45px auto 25px;
+    }
+
+    .activity-heading h2 {
+        font-size: 32px;
+    }
+
+    .activity-tabs {
+        flex-direction: column;
+    }
+
+    .activity-tab {
+        width: 100%;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================
+   RELIVE DAY 1 - NEW FEATURES
+========================================= */
+
+/* Item status badge */
+
+.activity-status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.activity-status-label {
+    color: #68736c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.activity-status-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e4f0e8;
+    color: #1f6f4a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Status update controls */
+
+.activity-status-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.activity-status-select {
+    flex: 1;
+    min-width: 130px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5ce;
+    border-radius: 8px;
+    background: white;
+    outline: none;
+}
+
+.activity-status-select:focus {
+    border-color: #268056;
+}
+
+/* Activity action buttons */
+
+.activity-status-btn {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #268056;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.activity-status-btn:hover {
+    background: #18583b;
+    transform: translateY(-1px);
+}
+
+/* Purchase request button */
+
+.purchase-request-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.purchase-request-btn:disabled {
+    background: #aeb8b1;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Item detail status */
+
+.item-detail-status {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #e4f0e8;
+    color: #1f6f4a !important;
+    font-weight: 600;
+}
+
+/* Activity card improvements */
+
+.activity-card {
+    overflow-wrap: anywhere;
+}
+
+.activity-card button {
+    font: inherit;
+}
+
+/* Purchase request tab */
+
+.activity-tabs {
+    align-items: center;
+}
+
+.activity-tab {
+    transition: 0.3s ease;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .activity-status-controls {
+        flex-direction: column;
+    }
+
+    .activity-status-select,
+    .activity-status-btn {
+        width: 100%;
+    }
+
+    .activity-status-row {
+        flex-wrap: wrap;
+    }
+}

@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const scrapRequestSchema = new mongoose.Schema(
@@ -24,6 +25,25 @@ const scrapRequestSchema = new mongoose.Schema(
             type: String,
             required: true,
             trim: true
+        },
+
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+        },
+
+        status: {
+            type: String,
+            enum: [
+                "Pending",
+                "Accepted",
+                "Rejected",
+                "Pickup Scheduled",
+                "Picked Up",
+                "Completed"
+            ],
+            default: "Pending"
         }
     },
     {
