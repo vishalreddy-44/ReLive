@@ -1,9 +1,46 @@
+
 const express = require("express");
+const mongoose = require("mongoose");
+
 const PurchaseRequest = require("../models/PurchaseRequest");
 const Item = require("../models/Item");
+const Notification = require("../models/Notification");
 const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
+
+/* =========================
+   NOTIFICATION HELPER
+========================= */
+
+async function sendNotification(io, {
+    recipient,
+    sender,
+    title,
+    message,
+    relatedId
+}) {
+    try {
+        const notification = await Notification.create({
+            recipient,
+            sender,
+            type: "purchase",
+            title,
+            message,
+            relatedId,
+            relatedModel: "PurchaseRequest"
+        });
+
+        if (io) {
+            io.to(`user:${recipient}`).emit(
+                "new_notification",
+                notification
+            );
+        }
+    } catch (error) {
+        console.error("Purchase notification error:", error.message);
+    }
+}
 
 /* =========================
    CREATE PURCHASE REQUEST
@@ -13,15 +50,21 @@ router.post("/", protect, async function (req, res) {
     try {
         const { itemId, message } = req.body;
 
-        if (!itemId) {
+        if (!itemId || !mongoose.Types.ObjectId.isValid(itemId)) {
             return res.status(400).json({
-                message: "Item ID is required."
+                message: "A valid item ID is required."
+            });
+        }
+
+        if (message !== undefined && typeof message !== "string") {
+            return res.status(400).json({
+                message: "Message must be valid text."
             });
         }
 
         const item = await Item.findById(itemId);
 
-        if (!item) {
+        if (!item || item.isDeleted) {
             return res.status(404).json({
                 message: "Item not found."
             });
@@ -51,19 +94,33 @@ router.post("/", protect, async function (req, res) {
             });
         }
 
-        const purchaseRequest = new PurchaseRequest({
-            item: itemId,
+        const purchaseRequest = await PurchaseRequest.create({
+            item: item._id,
             buyer: req.user._id,
             seller: item.user,
-            message: message || ""
+            message: message ? message.trim().slice(0, 1000) : "",
+            itemSnapshot: {
+                name: item.name,
+                category: item.category,
+                description: item.description,
+                price: item.price,
+                location: item.location
+            }
         });
 
-        await purchaseRequest.save();
+        await sendNotification(req.app.get("io"), {
+            recipient: item.user,
+            sender: req.user._id,
+            title: "New Purchase Request",
+            message: `Someone is interested in purchasing your item: ${item.name}.`,
+            relatedId: purchaseRequest._id
+        });
 
         res.status(201).json({
             message: "Purchase request sent successfully.",
             purchaseRequest
         });
+
     } catch (error) {
         res.status(500).json({
             message: "Failed to send purchase request.",
@@ -86,14 +143,15 @@ router.get("/my", protect, async function (req, res) {
             ]
         })
             .populate("item")
-            .populate("buyer", "name email")
-            .populate("seller", "name email")
+            .populate("buyer", "name email role")
+            .populate("seller", "name email role")
             .sort({ createdAt: -1 });
 
         res.status(200).json({
             message: "Purchase requests fetched successfully.",
             requests
         });
+
     } catch (error) {
         res.status(500).json({
             message: "Failed to fetch purchase requests.",
@@ -110,6 +168,13 @@ router.get("/my", protect, async function (req, res) {
 router.patch("/:id/status", protect, async function (req, res) {
     try {
         const { status } = req.body;
+        const requestId = req.params.id;
+
+        if (!mongoose.Types.ObjectId.isValid(requestId)) {
+            return res.status(400).json({
+                message: "Invalid purchase request ID."
+            });
+        }
 
         const allowedStatuses = [
             "Accepted",
@@ -124,7 +189,7 @@ router.patch("/:id/status", protect, async function (req, res) {
             });
         }
 
-        const request = await PurchaseRequest.findById(req.params.id);
+        const request = await PurchaseRequest.findById(requestId);
 
         if (!request) {
             return res.status(404).json({
@@ -145,33 +210,69 @@ router.patch("/:id/status", protect, async function (req, res) {
 
         if (!item) {
             return res.status(404).json({
-                message: "Item not found."
+                message: "The item associated with this request no longer exists."
             });
         }
 
-        // Seller can accept or reject a pending request.
-        if (isSeller && ["Accepted", "Rejected"].includes(status)) {
+        let notificationTitle = "";
+        let notificationMessage = "";
+        let notificationRecipient = null;
+
+        /* SELLER ACCEPTS REQUEST */
+
+        if (isSeller && status === "Accepted") {
             if (request.status !== "Pending") {
                 return res.status(400).json({
-                    message: "Only pending requests can be accepted or rejected."
+                    message: "Only pending requests can be accepted."
                 });
             }
 
-            if (status === "Accepted") {
-                if (item.status !== "Available") {
-                    return res.status(400).json({
-                        message: "This item is no longer available."
-                    });
-                }
+            // Atomically reserve the item.
+            const reservedItem = await Item.findOneAndUpdate(
+                {
+                    _id: item._id,
+                    status: "Available",
+                    isDeleted: false
+                },
+                {
+                    $set: { status: "Reserved" }
+                },
+                { new: true }
+            );
 
-                item.status = "Reserved";
-                await item.save();
+            if (!reservedItem) {
+                return res.status(400).json({
+                    message: "This item is no longer available."
+                });
             }
 
-            request.status = status;
+            request.status = "Accepted";
+            request.acceptedAt = new Date();
+
+            notificationTitle = "Purchase Request Accepted";
+            notificationMessage = "Your purchase request has been accepted.";
+            notificationRecipient = request.buyer;
         }
 
-        // Buyer can cancel a pending or accepted request.
+        /* SELLER REJECTS REQUEST */
+
+        else if (isSeller && status === "Rejected") {
+            if (request.status !== "Pending") {
+                return res.status(400).json({
+                    message: "Only pending requests can be rejected."
+                });
+            }
+
+            request.status = "Rejected";
+            request.rejectedAt = new Date();
+
+            notificationTitle = "Purchase Request Rejected";
+            notificationMessage = "Your purchase request was rejected by the seller.";
+            notificationRecipient = request.buyer;
+        }
+
+        /* BUYER CANCELS REQUEST */
+
         else if (isBuyer && status === "Cancelled") {
             if (!["Pending", "Accepted"].includes(request.status)) {
                 return res.status(400).json({
@@ -179,15 +280,28 @@ router.patch("/:id/status", protect, async function (req, res) {
                 });
             }
 
-            if (request.status === "Accepted" && item.status === "Reserved") {
-                item.status = "Available";
-                await item.save();
+            if (request.status === "Accepted") {
+                await Item.findOneAndUpdate(
+                    {
+                        _id: item._id,
+                        status: "Reserved"
+                    },
+                    {
+                        $set: { status: "Available" }
+                    }
+                );
             }
 
             request.status = "Cancelled";
+            request.cancelledAt = new Date();
+
+            notificationTitle = "Purchase Request Cancelled";
+            notificationMessage = "The buyer has cancelled the purchase request.";
+            notificationRecipient = request.seller;
         }
 
-        // Seller can mark an accepted request as completed.
+        /* SELLER COMPLETES PURCHASE */
+
         else if (isSeller && status === "Completed") {
             if (request.status !== "Accepted") {
                 return res.status(400).json({
@@ -195,10 +309,29 @@ router.patch("/:id/status", protect, async function (req, res) {
                 });
             }
 
-            item.status = "Sold";
-            await item.save();
+            const soldItem = await Item.findOneAndUpdate(
+                {
+                    _id: item._id,
+                    status: "Reserved"
+                },
+                {
+                    $set: { status: "Sold" }
+                },
+                { new: true }
+            );
+
+            if (!soldItem) {
+                return res.status(400).json({
+                    message: "The item is no longer reserved. Please check its current status."
+                });
+            }
 
             request.status = "Completed";
+            request.completedAt = new Date();
+
+            notificationTitle = "Purchase Completed";
+            notificationMessage = "The seller has marked your purchase as completed.";
+            notificationRecipient = request.buyer;
         }
 
         else {
@@ -209,9 +342,24 @@ router.patch("/:id/status", protect, async function (req, res) {
 
         await request.save();
 
+        if (notificationRecipient) {
+            await sendNotification(req.app.get("io"), {
+                recipient: notificationRecipient,
+                sender: req.user._id,
+                title: notificationTitle,
+                message: notificationMessage,
+                relatedId: request._id
+            });
+        }
+
+        const updatedRequest = await PurchaseRequest.findById(request._id)
+            .populate("item")
+            .populate("buyer", "name email")
+            .populate("seller", "name email");
+
         res.status(200).json({
             message: "Purchase request status updated successfully.",
-            request
+            request: updatedRequest
         });
 
     } catch (error) {

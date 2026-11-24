@@ -31,6 +31,17 @@ const userSchema = new mongoose.Schema(
                 "admin"
             ],
             default: "user"
+        },
+
+        // Chat availability
+        isOnline: {
+            type: Boolean,
+            default: false
+        },
+
+        lastSeen: {
+            type: Date,
+            default: null
         }
     },
     {
