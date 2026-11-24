@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -31,14 +30,23 @@
                 <li><a href="#explore">Explore</a></li>
                 <li><a href="#about">About</a></li>
                 <li>
-    <a href="#" id="my-activity-link" style="display: none;">
-        My Activity
-    </a>
-</li>
+                    <a href="#" id="my-activity-link" style="display: none;">
+                        My Activity
+                    </a>
+                </li>
             </ul>
         </nav>
 
         <div class="nav-actions">
+            <button type="button" class="nav-icon-btn" id="chat-open-btn" hidden aria-label="Open chats">
+                💬 <span>Chats</span>
+            </button>
+
+            <button type="button" class="nav-icon-btn" id="notifications-open-btn" hidden aria-label="Open notifications">
+                🔔 <span>Notifications</span>
+                <span id="notification-count" class="notification-count" hidden>0</span>
+            </button>
+
             <a href="#" class="login-btn" id="login-btn">Login</a>
             <a href="#" class="primary-btn get-started-btn">Get Started</a>
         </div>
@@ -103,7 +111,7 @@
 
                     <div>
                         <strong>Old Furniture</strong>
-                        <small>Repair & Sell</small>
+                        <small>Repair</small>
                     </div>
                 </div>
 
@@ -185,17 +193,17 @@
                         🛠️
                     </div>
 
-                    <h3>Repair & Sell</h3>
+                    <h3>Repair</h3>
 
                     <p>
-                        Repair a damaged item and sell it after
-                        restoring its value.
+                        Get a damaged item repaired so you can
+                        keep using it.
                     </p>
 
                     <button
                         class="primary-btn path-btn repair-btn"
                         type="button">
-                        Choose Repair & Sell
+                        Choose Repair
                     </button>
 
                 </article>
@@ -334,6 +342,56 @@
                 </div>
 
 
+                <div class="form-group photo-group" role="group" aria-labelledby="reuse-photo-title">
+
+                    <p class="photo-title" id="reuse-photo-title">
+                        Photo (optional)
+                    </p>
+
+                    <div class="photo-choice">
+
+                        <label class="photo-choice-option">
+                            <input
+                                type="radio"
+                                name="reuse-photo-mode"
+                                value="without"
+                                checked>
+                            <span>🚫 Without photo</span>
+                        </label>
+
+                        <label class="photo-choice-option">
+                            <input
+                                type="radio"
+                                name="reuse-photo-mode"
+                                value="with">
+                            <span>📷 With photo</span>
+                        </label>
+
+                    </div>
+
+                    <div class="photo-upload" id="reuse-photo-upload" hidden>
+
+                        <input
+                            type="file"
+                            id="reuse-photo"
+                            accept="image/*"
+                            aria-label="Choose a photo">
+
+                        <p class="photo-hint">
+                            A clear photo helps your item sell faster. JPG, PNG or WebP, up to 5 MB.
+                        </p>
+
+                        <img
+                            id="reuse-photo-preview"
+                            class="photo-preview"
+                            alt="Selected photo preview"
+                            hidden>
+
+                    </div>
+
+                </div>
+
+
                 <button
                     type="button"
                     class="primary-btn submit-btn"
@@ -347,7 +405,7 @@
 
 
         <!-- =========================
-             REPAIR & SELL
+             REPAIR
         ========================== -->
 
         <section class="path-section" id="repair-section">
@@ -358,13 +416,14 @@
 
             <div class="section-heading">
 
-                <span>REPAIR & SELL</span>
+                <span>REPAIR</span>
 
                 <h2>Restore your item</h2>
 
                 <p>
                     Find a repair provider and bring your item
-                    back to life before selling it.
+                    back to life. Want to sell it afterwards?
+                    List it under Reuse / Sell.
                 </p>
 
             </div>
@@ -433,6 +492,56 @@
                 </div>
 
 
+                <div class="form-group photo-group" role="group" aria-labelledby="repair-photo-title">
+
+                    <p class="photo-title" id="repair-photo-title">
+                        Photo (optional)
+                    </p>
+
+                    <div class="photo-choice">
+
+                        <label class="photo-choice-option">
+                            <input
+                                type="radio"
+                                name="repair-photo-mode"
+                                value="without"
+                                checked>
+                            <span>🚫 Without photo</span>
+                        </label>
+
+                        <label class="photo-choice-option">
+                            <input
+                                type="radio"
+                                name="repair-photo-mode"
+                                value="with">
+                            <span>📷 With photo</span>
+                        </label>
+
+                    </div>
+
+                    <div class="photo-upload" id="repair-photo-upload" hidden>
+
+                        <input
+                            type="file"
+                            id="repair-photo"
+                            accept="image/*"
+                            aria-label="Choose a photo">
+
+                        <p class="photo-hint">
+                            Show the damage so providers understand the problem. JPG, PNG or WebP, up to 5 MB.
+                        </p>
+
+                        <img
+                            id="repair-photo-preview"
+                            class="photo-preview"
+                            alt="Selected photo preview"
+                            hidden>
+
+                    </div>
+
+                </div>
+
+
                 <button
                     type="button"
                     class="primary-btn submit-btn"
@@ -442,10 +551,7 @@
 
             </div>
 
-        </section>
-
-
-        <!-- =========================
+        </section>        <!-- =========================
              SCRAP
         ========================== -->
 
@@ -535,6 +641,56 @@
                 </div>
 
 
+                <div class="form-group photo-group" role="group" aria-labelledby="scrap-photo-title">
+
+                    <p class="photo-title" id="scrap-photo-title">
+                        Photo (optional)
+                    </p>
+
+                    <div class="photo-choice">
+
+                        <label class="photo-choice-option">
+                            <input
+                                type="radio"
+                                name="scrap-photo-mode"
+                                value="without"
+                                checked>
+                            <span>🚫 Without photo</span>
+                        </label>
+
+                        <label class="photo-choice-option">
+                            <input
+                                type="radio"
+                                name="scrap-photo-mode"
+                                value="with">
+                            <span>📷 With photo</span>
+                        </label>
+
+                    </div>
+
+                    <div class="photo-upload" id="scrap-photo-upload" hidden>
+
+                        <input
+                            type="file"
+                            id="scrap-photo"
+                            accept="image/*"
+                            aria-label="Choose a photo">
+
+                        <p class="photo-hint">
+                            Show the scrap so collectors can estimate it. JPG, PNG or WebP, up to 5 MB.
+                        </p>
+
+                        <img
+                            id="scrap-photo-preview"
+                            class="photo-preview"
+                            alt="Selected photo preview"
+                            hidden>
+
+                    </div>
+
+                </div>
+
+
                 <button
                     type="button"
                     class="primary-btn submit-btn"
@@ -599,11 +755,11 @@
 
                     <span class="step-number">02</span>
 
-                    <h3>Repair & Sell</h3>
-
+                    <h3>Repair</h3>
                     <p>
                         If something is damaged, find a repair
-                        provider and bring it back to life.
+                        provider and bring it back to life. Want to
+                        sell it afterwards? List it under Reuse / Sell.
                     </p>
 
                     <a href="#relive-flow">
@@ -838,6 +994,16 @@
             </div>
 
 
+            <!-- RECENTLY LISTED (photos come from real listings) -->
+
+            <div class="explore-recent" id="explore-recent" hidden>
+
+                <h3 class="explore-recent-title">Recently listed</h3>
+
+                <div class="explore-recent-grid" id="explore-recent-grid"></div>
+
+            </div>
+
             <div class="explore-browse-btn">
 
                 <button
@@ -916,35 +1082,7 @@
                     <p>Loading items...</p>
                 </div>
 
-
-                <!-- ITEM DETAILS POPUP -->
-
-                <div
-                    id="item-modal"
-                    class="item-modal"
-                    aria-hidden="true">
-
-                    <div
-                        class="item-modal-content"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="modal-item-title">
-
-                        <button
-                            id="close-modal"
-                            class="close-modal"
-                            type="button"
-                            aria-label="Close item details">
-                            &times;
-                        </button>
-
-                        <div id="modal-item-details"></div>
-
-                    </div>
-
-                </div>
-
-            </div>
+</div>
 
         </section>
 
@@ -1130,49 +1268,208 @@
 
             </div>
 
+        </section>        <!-- =========================
+             MY ACTIVITY PAGE
+        ========================== -->
+
+        <section id="my-activity-page" class="my-activity-page">
+
+            <div class="activity-container">
+
+                <button type="button" id="activity-back-btn" class="path-back-btn">
+                    ← Back to Home
+                </button>
+
+                <div class="activity-heading">
+                    <span>YOUR ACCOUNT</span>
+                    <h2>My Activity</h2>
+                    <p>Keep track of your listings and requests on ReLive.</p>
+                </div>
+
+                <div class="activity-tabs">
+
+                    <button class="activity-tab active" data-type="items" type="button">
+                        My Listings
+                    </button>
+
+                    <button class="activity-tab" data-type="repairs" type="button">
+                        My Repair Requests
+                    </button>
+
+                    <button class="activity-tab" data-type="scrap" type="button">
+                        My Scrap Requests
+                    </button>
+
+                </div>
+
+                <div id="activity-content" class="activity-grid">
+                    <p>Loading your activity...</p>
+                </div>
+
+            </div>
+
         </section>
 
-<!-- =========================
-     MY ACTIVITY PAGE
-========================== -->
 
-<section id="my-activity-page" class="my-activity-page">
+        <!-- =========================
+             ROLE-BASED DASHBOARD
+        ========================== -->
 
-    <div class="activity-container">
+        <section id="role-dashboard" class="role-dashboard" hidden>
 
-        <button type="button" id="activity-back-btn" class="path-back-btn">
-            ← Back to Home
-        </button>
+            <div class="activity-container">
 
-        <div class="activity-heading">
-            <span>YOUR ACCOUNT</span>
-            <h2>My Activity</h2>
-            <p>Keep track of your listings and requests on ReLive.</p>
-        </div>
+                <button type="button" id="dashboard-back-btn" class="path-back-btn">
+                    ← Back to Home
+                </button>
 
-        <div class="activity-tabs">
+                <div class="activity-heading">
+                    <span>WORKSPACE</span>
+                    <h2 id="dashboard-title">My Dashboard</h2>
+                    <p id="dashboard-description">Manage your ReLive activities.</p>
+                </div>
 
-            <button class="activity-tab active" data-type="items" type="button">
-                My Listings
-            </button>
+                <div id="dashboard-content" class="dashboard-grid">
+                    <p>Loading dashboard...</p>
+                </div>
 
-            <button class="activity-tab" data-type="repairs" type="button">
-                My Repair Requests
-            </button>
+            </div>
 
-            <button class="activity-tab" data-type="scrap" type="button">
-                My Scrap Requests
-            </button>
+        </section>
 
-        </div>
 
-        <div id="activity-content" class="activity-grid">
-            <p>Loading your activity...</p>
-        </div>
+        <!-- =========================
+             CHAT PAGE
+        ========================== -->
 
-    </div>
+        <section id="chat-page" class="chat-page" hidden>
 
-</section>
+            <div class="chat-page-container">
+
+                <div class="chat-page-heading">
+
+                    <div>
+                        <span>MESSAGES</span>
+                        <h2>My Chats</h2>
+                        <p>Talk directly with buyers, sellers and service providers.</p>
+                    </div>
+
+                    <button type="button" id="chat-back-btn" class="path-back-btn">
+                        ← Back
+                    </button>
+
+                </div>
+
+
+                <div class="chat-layout">
+
+                    <aside class="chat-sidebar">
+
+                        <h3>Conversations</h3>
+
+                        <div id="chat-list" class="chat-list">
+                            <p>Your conversations will appear here.</p>
+                        </div>
+
+                    </aside>
+
+
+                    <section class="chat-conversation" aria-label="Chat conversation">
+
+                        <div id="chat-empty-state" class="chat-empty-state">
+
+                            <span>💬</span>
+                            <h3>Select a conversation</h3>
+                            <p>Choose a conversation to view messages.</p>
+
+                        </div>
+
+
+                        <div id="chat-active-panel" hidden>
+
+                            <div id="chat-header" class="chat-header">
+
+                                <div>
+                                    <h3 id="chat-partner-name">Conversation</h3>
+                                    <p id="chat-partner-status"></p>
+                                </div>
+
+                            </div>
+
+
+                            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+
+                            <form id="chat-message-form" class="chat-message-form">
+
+                                <input
+                                    id="chat-message-input"
+                                    type="text"
+                                    maxlength="2000"
+                                    placeholder="Type a message..."
+                                    autocomplete="off"
+                                    required>
+
+                                <button type="submit" class="primary-btn">
+                                    Send
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             NOTIFICATIONS PAGE
+        ========================== -->
+
+        <section id="notifications-page" class="notifications-page" hidden>
+
+            <div class="activity-container">
+
+                <div class="activity-heading">
+                    <span>UPDATES</span>
+                    <h2>Notifications</h2>
+                    <p>Stay updated about messages, purchases, repairs and scrap pickups.</p>
+                </div>
+
+
+                <div class="notification-actions">
+
+                    <button
+                        type="button"
+                        id="mark-all-notifications-read"
+                        class="secondary-btn">
+                        Mark all as read
+                    </button>
+
+                    <button
+                        type="button"
+                        id="notifications-back-btn"
+                        class="path-back-btn">
+                        ← Back
+                    </button>
+
+                </div>
+
+
+                <div id="notifications-list" class="notifications-list">
+                    <p>Your notifications will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
         <!-- =========================
              AI CTA
         ========================== -->
@@ -1248,6 +1545,41 @@
 
     </footer>
 
+
+    <!-- =========================
+         ITEM DETAILS POPUP
+         (kept at page level so it can open from Explore,
+          the marketplace, or anywhere else)
+    ========================== -->
+
+    <div
+        id="item-modal"
+        class="item-modal"
+        aria-hidden="true">
+
+        <div
+            class="item-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-item-title">
+
+            <button
+                id="close-modal"
+                class="close-modal"
+                type="button"
+                aria-label="Close item details">
+                &times;
+            </button>
+
+            <div id="modal-item-details"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Socket.IO client for real-time chat and notifications -->
+    <script src="http://localhost:5000/socket.io/socket.io.js"></script>
 
     <script src="script.js"></script>
 
