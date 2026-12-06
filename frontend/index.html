@@ -23,13 +23,27 @@
 
         <a href="#home" class="logo">ReLive</a>
 
+        <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="nav-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+
         <nav>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#explore">Explore</a></li>
+                <li><a href="#explore">Buy/find Items</a></li>
                 <li><a href="#about">About</a></li>
-                <li>
+                <li hidden>
                     <a href="#" id="my-activity-link" style="display: none;">
                         My Activity
                     </a>
@@ -49,6 +63,8 @@
 
             <a href="#" class="login-btn" id="login-btn">Login</a>
             <a href="#" class="primary-btn get-started-btn">Get Started</a>
+        </div>
+
         </div>
 
     </header>
@@ -1028,7 +1044,7 @@
                 type="button"
                 id="back-to-explore-btn"
                 class="path-back-btn">
-                ← Back to Explore
+                ← Back to Buy/find
             </button>
 
             <div class="marketplace">
@@ -1261,6 +1277,31 @@
 
                     </p>
 
+                </form>
+
+
+                <!-- EMAIL OTP VERIFICATION FORM -->
+                <form id="otp-form" class="auth-form" hidden>
+
+                    <div class="form-group">
+                        <label for="register-otp">6-Digit Verification Code</label>
+                        <input
+                            type="text"
+                            id="register-otp"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            placeholder="Enter the OTP sent to your Gmail"
+                            required>
+                    </div>
+
+                    <button type="submit" class="primary-btn auth-submit">Verify Email</button>
+
+                    <p class="auth-switch">
+                        Didn't receive the code?
+                        <button type="button" id="restart-register-btn">Start again</button>
+                    </p>
                 </form>
 
 

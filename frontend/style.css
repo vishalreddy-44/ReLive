@@ -3615,3 +3615,792 @@ body.flow-open {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =====================================================================
+   📱 MOBILE LAYOUT  (phones & small tablets)
+===================================================================== */
+
+/* Desktop: the wrapper is invisible to layout, so nothing changes there */
+.nav-menu {
+    display: contents;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+.nav-links li[hidden] {
+    display: none;
+}
+
+@keyframes menuDrop {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 950px) {
+
+    .navbar {
+        --nav-h: 90px;
+    }
+
+    /* ---------- ☰ button ---------- */
+
+    .nav-toggle {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        flex-shrink: 0;
+        width: 46px;
+        height: 46px;
+        margin-left: auto;
+        padding: 0;
+        border: 1px solid #d3ddd6;
+        border-radius: 12px;
+        background: #ffffff;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.25s ease, border-color 0.25s ease,
+                    transform 0.3s var(--bounce);
+    }
+
+    .nav-toggle:active {
+        transform: scale(0.92);
+    }
+
+    .nav-toggle span {
+        display: block;
+        width: 22px;
+        height: 2.5px;
+        border-radius: 2px;
+        background: #1f6f4a;
+        transition: transform 0.3s var(--smooth), opacity 0.2s ease;
+    }
+
+    .navbar.nav-open .nav-toggle {
+        background: #eaf4ee;
+        border-color: #268056;
+    }
+
+    .navbar.nav-open .nav-toggle span:nth-child(1) {
+        transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .navbar.nav-open .nav-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar.nav-open .nav-toggle span:nth-child(3) {
+        transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    /* Red dot on ☰ when there are unread notifications */
+    .navbar:has(#notification-count:not([hidden])) .nav-toggle::after {
+        content: "";
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        width: 13px;
+        height: 13px;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        background: #d93636;
+    }
+
+    /* ---------- The dropdown panel ---------- */
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+        padding: 6px 5% 22px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-bottom: 1px solid #e2e7e3;
+        background: #ffffff;
+        box-shadow: 0 22px 36px rgba(20, 40, 28, 0.14);
+        max-height: calc(100vh - var(--nav-h));
+        max-height: calc(100dvh - var(--nav-h));
+        white-space: normal;
+    }
+
+    .navbar.nav-open .nav-menu {
+        display: flex;
+        animation: menuDrop 0.3s var(--smooth) both;
+    }
+
+    /* ---------- Page links ---------- */
+
+    .navbar .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .navbar .nav-links li {
+        display: block;
+        border-bottom: 1px solid #eef2ef;
+    }
+
+    .navbar .nav-links li[hidden] {
+        display: none;
+    }
+
+    .navbar .nav-links a {
+        display: block;
+        padding: 15px 4px;
+        color: #2a3a30;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .navbar .nav-links a::after {
+        display: none;
+    }
+
+    .navbar .nav-links a:active {
+        background: #f1f6f2;
+    }
+
+    /* ---------- Buttons ---------- */
+
+    .navbar .nav-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .navbar .nav-actions > * {
+        min-width: 0;
+        margin: 0;
+    }
+
+    .navbar .nav-actions .nav-icon-btn,
+    .navbar .nav-actions .login-btn,
+    .navbar .nav-actions .primary-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        text-align: center;
+        white-space: normal;
+        box-sizing: border-box;
+    }
+
+    .navbar .nav-actions #dashboard-nav-btn,
+    .navbar .nav-actions .login-btn,
+    .navbar .nav-actions .get-started-btn {
+        grid-column: 1 / -1;
+    }
+
+    .navbar .nav-actions .login-btn {
+        border: 1px solid #268056;
+        background: #ffffff;
+        color: #1f6f4a;
+    }
+
+    .navbar .nav-actions .get-started-btn {
+        animation: none;
+    }
+
+    .navbar .nav-actions .nav-icon-btn:hover,
+    .navbar .nav-actions .primary-btn:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        --nav-h: 75px;
+    }
+}
+
+
+/* ---------- Menu polish ---------- */
+
+@media (max-width: 950px) {
+
+    .navbar .nav-links {
+        align-items: stretch;
+    }
+
+    .navbar .nav-links li,
+    .navbar .nav-links a {
+        text-align: left;
+    }
+
+    /* Beats the old "font-size: 11px" button rules for phones */
+    .navbar .nav-actions #chat-open-btn,
+    .navbar .nav-actions #notifications-open-btn,
+    .navbar .nav-actions #dashboard-nav-btn {
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+}
+
+
+/* ---------- Hero on tablets & phones ---------- */
+
+@media (max-width: 950px) {
+
+    .hero {
+        height: auto;
+        min-height: 0;
+        gap: 40px;
+        padding: 56px 5% 64px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 10.5vw, 48px);
+    }
+
+    .hero-buttons {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .hero-buttons .primary-btn,
+    .hero-buttons .secondary-btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    /* A flexible picture instead of a fixed 650 x 470 canvas */
+    .hero-visual {
+        width: 100%;
+        max-width: 360px;
+        height: 340px;
+        margin: 0 auto;
+        transform: none;
+    }
+
+    .hero-circle {
+        top: 78px;
+        left: 50%;
+        width: 190px;
+        height: 190px;
+        margin-left: -95px;
+        font-size: 64px;
+    }
+
+    .item-card {
+        width: min(168px, 52%);
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .item-card > span {
+        font-size: 26px;
+    }
+
+    .item-card strong {
+        font-size: 14px;
+    }
+
+    .item-card small {
+        font-size: 11px;
+    }
+
+    .card-one {
+        top: 0;
+        left: 0;
+    }
+
+    .card-two {
+        top: 132px;
+        right: 0;
+    }
+
+    .card-three {
+        bottom: 0;
+        left: 10px;
+    }
+}
+
+
+/* =====================================================================
+   📱 MOBILE: pages, forms, back buttons, cards
+===================================================================== */
+
+@media (max-width: 950px) {
+
+    /* ---------- Back buttons: normal flow, never on top of text ---------- */
+
+    .flow-back-btn,
+    .path-back-btn,
+    .auth-back-btn,
+    #activity-back-btn,
+    #dashboard-back-btn,
+    #chat-back-btn,
+    #notifications-back-btn,
+    #back-to-explore-btn {
+        position: static !important;
+        display: inline-flex !important;
+        align-items: center;
+        align-self: flex-start;
+        min-height: 42px;
+        margin: 0 0 18px !important;
+        padding: 9px 16px;
+    }
+
+    .section-heading {
+        margin-bottom: 26px;
+    }
+
+    /* ---------- Inputs: 16px stops iPhones zooming in on focus ---------- */
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    /* ---------- Forms ---------- */
+
+    .form-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        min-height: 50px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .photo-choice {
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .photo-choice .photo-choice-option {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .photo-choice .photo-choice-option span {
+        display: block;
+        padding: 11px 6px;
+        font-size: 13.5px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .photo-upload {
+        padding: 12px;
+    }
+
+    /* ---------- Login / Register as a proper card ---------- */
+
+    .auth-page {
+        padding: 16px 5% 40px;
+    }
+
+    .auth-card {
+        max-width: 460px;
+        margin: 0 auto;
+        padding: 26px 20px;
+        border: 1px solid #e1e7e2;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 15px 40px rgba(25, 50, 35, 0.08);
+    }
+
+    .auth-heading {
+        margin-bottom: 18px;
+        text-align: center;
+    }
+
+    .auth-heading span {
+        display: block;
+        margin-bottom: 8px;
+        color: #1f6f4a;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .auth-heading h2 {
+        margin: 0 0 8px;
+        font-size: 30px;
+    }
+
+    .auth-heading p {
+        margin: 0;
+        color: #66736b;
+        font-size: 15px;
+    }
+
+    /* ---------- Marketplace ---------- */
+
+    .marketplace-page {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .marketplace {
+        margin-top: 24px;
+    }
+
+    /* ---------- Explore: compact two-column grids ---------- */
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .category-card {
+        padding: 18px 14px;
+    }
+
+    .category-card > span {
+        font-size: 30px;
+    }
+
+    .category-card h3 {
+        font-size: 16px;
+    }
+
+    .category-card p {
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+
+    .explore-recent {
+        margin: 40px auto 36px;
+    }
+
+    .explore-recent-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .explore-recent-photo,
+    .explore-recent-icon {
+        height: 110px;
+    }
+
+    .explore-recent-info {
+        padding: 10px 12px 12px;
+    }
+
+    .explore-recent-info strong {
+        font-size: 14px;
+    }
+
+    /* ---------- Chat list ---------- */
+
+    #chat-list {
+        max-height: 230px;
+    }
+
+    .chat-list-item {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* ---------- Chat & notifications headers on phones ---------- */
+
+@media (max-width: 950px) {
+
+    /* Back button first, then the title block */
+    .chat-page-heading {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 0;
+        margin-bottom: 14px;
+        text-align: center;
+    }
+
+    .chat-page-heading #chat-back-btn {
+        align-self: flex-start;
+    }
+
+    .chat-page-heading > div > span {
+        display: block;
+        margin-bottom: 8px;
+        color: #1f6f4a;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .chat-page-heading h2 {
+        margin: 0 0 8px;
+        font-size: 30px;
+    }
+
+    .chat-page-heading p {
+        margin: 0 0 4px;
+        color: #66736b;
+        font-size: 15px;
+    }
+
+    /* Notifications: Back on top, "Mark all as read" under the title */
+    .notifications-page .activity-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .notifications-page .notification-actions {
+        display: contents;
+    }
+
+    .notifications-page #notifications-back-btn {
+        order: -1;
+        align-self: flex-start;
+    }
+
+    .notifications-page #mark-all-notifications-read {
+        order: 1;
+        align-self: stretch;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+
+    .notifications-page .notifications-list {
+        order: 2;
+    }
+}
+
+
+/* ---------- Final mobile spacing touches ---------- */
+
+@media (max-width: 950px) {
+
+    #chat-empty-state {
+        flex-direction: column;
+        gap: 6px;
+        padding: 26px 20px;
+    }
+
+    #chat-empty-state h3,
+    #chat-empty-state p {
+        margin: 0;
+    }
+
+    .activity-container {
+        margin-top: 8px;
+    }
+
+    .activity-heading {
+        margin: 6px 0 24px;
+    }
+}
+
+
+/* ---------- Smallest phones ---------- */
+
+@media (max-width: 950px) {
+    /* Unread count sits inside the Notifications button, not on its edge */
+    .navbar .nav-actions #notifications-open-btn .notification-count {
+        position: static;
+        flex-shrink: 0;
+        margin-left: 2px;
+    }
+}
+
+@media (max-width: 360px) {
+    .photo-choice .photo-choice-option span {
+        padding: 11px 4px;
+        font-size: 12.5px;
+    }
+}
+
+
+/* =====================================================================
+   💬 CHAT: fixed-height window, only the messages box scrolls
+===================================================================== */
+
+@media (min-width: 701px) {
+
+    /* The chat fills the screen under the navbar instead of growing with
+       every new message. */
+    .chat-page-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .chat-page-heading {
+        flex: none;
+    }
+
+    .chat-layout {
+        width: 100%;
+        flex: 0 1 690px;
+        height: auto;
+        min-height: 320px;
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    #chat-list {
+        min-height: 0;
+    }
+
+    .chat-conversation {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    #chat-active-panel,
+    #chat-empty-state {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    #chat-messages {
+        min-height: 0;
+        overscroll-behavior: contain;
+    }
+}
+
+/* Phones: the chat fills the screen, so the message box is always visible
+   and only the messages scroll. */
+@media (max-width: 700px) {
+
+    .chat-page-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+    }
+
+    /* Compact header: Back button + title only */
+    .chat-page-heading {
+        flex: none;
+        margin-bottom: 8px;
+    }
+
+    .chat-page-heading > div > span,
+    .chat-page-heading p {
+        display: none;
+    }
+
+    .chat-page-heading h2 {
+        margin: 0;
+        font-size: 24px;
+    }
+
+    .chat-page-heading #chat-back-btn {
+        margin-bottom: 8px !important;
+    }
+
+    .chat-layout {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
+        height: auto;
+        min-height: 0;
+        gap: 10px;
+    }
+
+    #chat-list {
+        flex: none;
+        max-height: 104px;
+    }
+
+    .chat-conversation {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    #chat-active-panel,
+    #chat-empty-state {
+        flex: 1 1 auto;
+        height: auto;
+        min-height: 0;
+    }
+
+    #chat-messages {
+        min-height: 0;
+        overscroll-behavior: contain;
+    }
+}
+
+
+/* Phones: slim the chat chrome so the messages get most of the screen */
+@media (max-width: 700px) {
+
+    /* Back button and title share one row */
+    .chat-page-heading {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+        text-align: left;
+    }
+
+    .chat-page-heading #chat-back-btn {
+        order: -1;
+        align-self: center;
+        flex: none;
+        margin: 0 !important;
+    }
+
+    .chat-page-heading > div {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .chat-page-heading h2 {
+        font-size: 22px;
+    }
+
+    /* A slim strip of conversations */
+    #chat-list {
+        max-height: 76px;
+        padding: 8px;
+    }
+
+    .chat-list-item {
+        padding: 8px 12px;
+    }
+
+    .chat-list-item small {
+        display: none;
+    }
+
+    .chat-header {
+        min-height: 0;
+        padding: 10px 16px;
+    }
+
+    #chat-message-form {
+        padding: 10px 12px;
+    }
+}

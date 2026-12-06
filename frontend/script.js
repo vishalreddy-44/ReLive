@@ -10,7 +10,7 @@
    uses a different host, port or prefix.
 ========================================= */
 
-const SERVER_URL = "http://localhost:5000";
+const SERVER_URL = "http://192.168.29.134:5000";
 const API_BASE_URL = SERVER_URL + "/api";
 
 
@@ -410,7 +410,15 @@ function updateNavbar() {
     }
 
     if (myActivityNavLink) {
-        myActivityNavLink.style.display = loggedIn ? "inline" : "none";
+        // Let the stylesheet decide how it is displayed (inline on desktop,
+        // a full-width row in the mobile menu); only hide it when logged out.
+        myActivityNavLink.style.display = loggedIn ? "" : "none";
+
+        const myActivityItem = myActivityNavLink.parentElement;
+
+        if (myActivityItem && myActivityItem.tagName === "LI") {
+            myActivityItem.hidden = !loggedIn;
+        }
     }
 
     if (chatOpenBtn) chatOpenBtn.hidden = !loggedIn;
@@ -432,13 +440,15 @@ if (loginBtn) {
 
 
 /* =========================================
-   LOGIN / REGISTER FORMS
+   LOGIN / REGISTER / EMAIL OTP
 ========================================= */
 
 const loginForm = document.getElementById("login-form");
 const registerForm = document.getElementById("register-form");
+const otpForm = document.getElementById("otp-form");
 const showRegisterBtn = document.getElementById("show-register-btn");
 const showLoginBtn = document.getElementById("show-login-btn");
+const restartRegisterBtn = document.getElementById("restart-register-btn");
 const authTitle = document.getElementById("auth-title");
 const authSubtitle = document.getElementById("auth-subtitle");
 const authMessage = document.getElementById("auth-message");
@@ -446,6 +456,7 @@ const authMessage = document.getElementById("auth-message");
 function showLoginForm() {
     if (loginForm) loginForm.hidden = false;
     if (registerForm) registerForm.hidden = true;
+    if (otpForm) otpForm.hidden = true;
     if (authTitle) authTitle.textContent = "Login";
     if (authSubtitle) authSubtitle.textContent = "Login to continue your journey with ReLive.";
     showMessage(authMessage, "", "");
@@ -454,13 +465,26 @@ function showLoginForm() {
 function showRegisterForm() {
     if (loginForm) loginForm.hidden = true;
     if (registerForm) registerForm.hidden = false;
+    if (otpForm) otpForm.hidden = true;
     if (authTitle) authTitle.textContent = "Register";
-    if (authSubtitle) authSubtitle.textContent = "Create your ReLive account.";
+    if (authSubtitle) authSubtitle.textContent = "Create your ReLive account with a verified Gmail address.";
     showMessage(authMessage, "", "");
+}
+
+function showOtpForm(email) {
+    if (loginForm) loginForm.hidden = true;
+    if (registerForm) registerForm.hidden = true;
+    if (otpForm) otpForm.hidden = false;
+    if (authTitle) authTitle.textContent = "Verify Your Gmail";
+    if (authSubtitle) authSubtitle.textContent = "Enter the 6-digit code sent to " + email;
+    showMessage(authMessage, "", "");
+    const otpInput = document.getElementById("register-otp");
+    if (otpInput) { otpInput.value = ""; otpInput.focus(); }
 }
 
 if (showRegisterBtn) showRegisterBtn.addEventListener("click", showRegisterForm);
 if (showLoginBtn) showLoginBtn.addEventListener("click", showLoginForm);
+if (restartRegisterBtn) restartRegisterBtn.addEventListener("click", showRegisterForm);
 
 // Clears any leftover chat UI / state (used on login and logout).
 function resetChatInterface() {
@@ -494,9 +518,37 @@ if (registerForm) {
                 body: JSON.stringify({ name, email, password, role })
             });
 
+            showOtpForm(data.email || email);
+            showMessage(authMessage, data.message || "OTP sent. Check your Gmail inbox.", "green");
+
+        } catch (error) {
+            showMessage(authMessage, error.message, "red");
+        }
+    });
+}
+
+if (otpForm) {
+    otpForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("register-email").value.trim();
+        const otp = document.getElementById("register-otp").value.trim();
+
+        if (!/^[0-9]{6}$/.test(otp)) {
+            showMessage(authMessage, "Please enter the 6-digit OTP.", "red");
+            return;
+        }
+
+        try {
+            const data = await apiRequest("/auth/verify-otp", {
+                method: "POST",
+                body: JSON.stringify({ email, otp })
+            });
+
+            otpForm.reset();
             registerForm.reset();
             showLoginForm();
-            showMessage(authMessage, data.message || "Registration successful. Please login.", "green");
+            showMessage(authMessage, data.message || "Gmail verified. Registration successful! Please login.", "green");
 
         } catch (error) {
             showMessage(authMessage, error.message, "red");
@@ -517,7 +569,7 @@ if (loginForm) {
                 body: JSON.stringify({ email, password })
             });
 
-         // Clear the previous account's real-time connection and chat state.
+            // Clear the previous account's real-time connection and chat state.
             if (socket) {
                 socket.disconnect();
                 socket = null;
@@ -544,7 +596,6 @@ if (loginForm) {
         }
     });
 }
-
 
 /* =========================================
    LOGOUT
@@ -2349,10 +2400,16 @@ function connectSocket() {
    HANDLE INCOMING CHAT EVENTS
 ========================================= */
 
-function handleIncomingMessage(message) {
+function handleIncomingMessage(payload) {
+    // The server sends { chatId, message }; a bare message object also works.
+    const message =
+        payload && payload.message && typeof payload.message === "object"
+            ? payload.message
+            : payload;
+
     if (!message || !currentChatId) return;
 
-    const messageChatId = getId(message.chat);
+    const messageChatId = getId(message.chat) || (payload && payload.chatId) || "";
 
     if (String(messageChatId) === String(currentChatId)) {
         const user = getLoggedInUser();
@@ -2360,7 +2417,9 @@ function handleIncomingMessage(message) {
         const currentUserId = user ? getId(user) : null;
 
         if (String(senderId) !== String(currentUserId)) {
-            appendChatMessage(message, false);
+            // Follow new messages only if the reader is already at the bottom,
+            // so scrolling up to read older messages is never interrupted.
+            appendChatMessage(message, isChatNearBottom());
 
             const chatPageElement = document.getElementById("chat-page");
 
@@ -2900,7 +2959,36 @@ function appendChatMessage(message, scroll = true) {
     chatMessagesElement.appendChild(wrapper);
 
     if (scroll) {
-        chatMessagesElement.scrollTop = chatMessagesElement.scrollHeight;
+        scrollChatToBottom(true);
+    }
+}
+
+// True when the messages box is scrolled to (or very near) the newest message.
+function isChatNearBottom() {
+    if (!chatMessagesElement) return true;
+
+    return chatMessagesElement.scrollHeight -
+        chatMessagesElement.scrollTop -
+        chatMessagesElement.clientHeight < 120;
+}
+
+// Scrolls the messages box (not the whole page) down to the newest message.
+function scrollChatToBottom(smooth) {
+    if (!chatMessagesElement) return;
+
+    const top = chatMessagesElement.scrollHeight;
+
+    const distance = top -
+        chatMessagesElement.scrollTop -
+        chatMessagesElement.clientHeight;
+
+    // Short hops animate smoothly; long jumps (e.g. after reading old
+    // messages) go straight to the bottom instead of crawling there.
+    if (smooth && distance < 600 &&
+        typeof chatMessagesElement.scrollTo === "function") {
+        chatMessagesElement.scrollTo({ top: top, behavior: "smooth" });
+    } else {
+        chatMessagesElement.scrollTop = top;
     }
 }
 
@@ -3239,6 +3327,52 @@ if (heroHowItWorksLink) {
     });
 }
 initializeReLive();
+
+/* =========================================
+   MOBILE MENU (hamburger)
+========================================= */
+
+const siteHeader = document.querySelector(".navbar");
+const navToggleBtn = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+function setNavOpen(open) {
+    if (!siteHeader || !navToggleBtn) return;
+
+    siteHeader.classList.toggle("nav-open", open);
+    navToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggleBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+if (siteHeader && navToggleBtn && navMenu) {
+    navToggleBtn.addEventListener("click", function () {
+        setNavOpen(!siteHeader.classList.contains("nav-open"));
+    });
+
+    // Choosing anything in the menu closes it.
+    navMenu.addEventListener("click", function (event) {
+        if (event.target.closest("a, button")) {
+            setNavOpen(false);
+        }
+    });
+
+    // Tapping outside the header closes it.
+    document.addEventListener("click", function (event) {
+        if (!siteHeader.contains(event.target)) {
+            setNavOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setNavOpen(false);
+    });
+
+    // Rotating to landscape / resizing to desktop resets the menu.
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 950) setNavOpen(false);
+    });
+}
+
 
 /* =========================================
    BUTTON CLICK RIPPLE (animation)
