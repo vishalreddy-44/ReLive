@@ -10,7 +10,7 @@
    uses a different host, port or prefix.
 ========================================= */
 
-const SERVER_URL = "http://192.168.29.134:5000";
+const SERVER_URL = "https://relive-backend-0023.onrender.com";
 const API_BASE_URL = SERVER_URL + "/api";
 
 
