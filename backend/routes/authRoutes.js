@@ -13,17 +13,37 @@ const router = express.Router();
 ========================= */
 
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
+
 const PendingRegistration = require("../models/PendingRegistration");
 
-const gmailTransporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.GMAIL_USER,
-        pass: (process.env.GMAIL_APP_PASSWORD || "").replace(/\s/g, "")
-    }
-});
+const sendOtpEmail = async (to, otp) => {
+    const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            from: "ReLive <onboarding@resend.dev>",
+            to: [to],
+            subject: "ReLive Email Verification",
+            html: `
+                <h2>Welcome to ReLive!</h2>
+                <p>Your email verification OTP is:</p>
+                <h1>${otp}</h1>
+                <p>This OTP expires in 5 minutes.</p>
+            `
+        })
+    });
 
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Resend email delivery failed");
+    }
+
+    return data;
+};
 router.post("/register", async function (req, res) {
     try {
         const { name, email, password, role } = req.body;
@@ -58,10 +78,10 @@ router.post("/register", async function (req, res) {
             return res.status(409).json({ message: "Email is already registered." });
         }
 
-        if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
-            console.error("GMAIL_USER or GMAIL_APP_PASSWORD is missing from environment variables.");
-            return res.status(500).json({ message: "Email verification is not configured on the server." });
-        }
+       if (!process.env.RESEND_API_KEY) {
+    console.error("RESEND_API_KEY is missing from environment variables.");
+    return res.status(500).json({ message: "Email verification is not configured on the server." });
+}
 
         const otp = crypto.randomInt(100000, 1000000).toString();
         const otpHash = await bcrypt.hash(otp, 10);
@@ -79,19 +99,15 @@ router.post("/register", async function (req, res) {
             expiresAt
         });
 
-        try {
-            await gmailTransporter.sendMail({
-                from: `ReLive <${process.env.GMAIL_USER}>`,
-                to: cleanEmail,
-                subject: "Your ReLive email verification code",
-                text: `Your ReLive verification code is ${otp}. It expires in 5 minutes. If you did not request this, ignore this email.`,
-                html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px"><h2 style="color:#1f6f4a">Verify your ReLive account</h2><p>Use this code to verify your Gmail address:</p><div style="font-size:32px;font-weight:bold;letter-spacing:8px;padding:16px;background:#f1f6f2;text-align:center;border-radius:8px">${otp}</div><p>This code expires in 5 minutes.</p><p>If you did not request this, you can ignore this email.</p></div>`
-            });
-        } catch (mailError) {
-            await PendingRegistration.findOneAndDelete({ email: cleanEmail });
-            console.error("Gmail OTP delivery error:", mailError);
-            return res.status(502).json({ message: "Could not send the verification email. Check the Gmail SMTP settings and try again." });
-        }
+    try {
+    await sendOtpEmail(cleanEmail, otp);
+} catch (mailError) {
+    await PendingRegistration.findOneAndDelete({ email: cleanEmail });
+    console.error("Resend OTP delivery error:", mailError);
+    return res.status(502).json({
+        message: "Could not send the verification email. Please try again."
+    });
+}
 
         return res.status(200).json({
             message: "A 6-digit verification code has been sent to your Gmail. It expires in 5 minutes.",
